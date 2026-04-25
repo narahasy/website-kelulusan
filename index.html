@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>MAN 6 Jombang | Cek Kelulusan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0a1a0f;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(39, 174, 96, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(46, 204, 113, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(241, 196, 15, 0.08) 0%, transparent 60%);
+            z-index: 0;
+            animation: meshShift 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes meshShift {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #2ecc71;
+            border-radius: 50%;
+            animation: floatUp 6s infinite;
+            opacity: 0;
+            box-shadow: 0 0 6px #2ecc71;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(15, 30, 18, 0.7);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 32px;
+            padding: 28px 20px;
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(46, 204, 113, 0.1) inset;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .logo-wrap img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(46, 204, 113, 0.4));
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .school-name {
+            text-align: center;
+            font-size: clamp(1.1rem, 5vw, 1.4rem);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+        .school-tagline {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6abf8a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .input-wrap {
+            margin-bottom: 12px;
+        }
+        .input-wrap label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #8fcf9f;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(46, 204, 113, 0.25);
+            background: rgba(20, 40, 22, 0.5);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .input-field::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+        .input-field:focus {
+            border-color: #2ecc71;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+            background: rgba(25, 50, 28, 0.6);
+        }
+
+        .btn-cek {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-cek:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(39, 174, 96, 0.5);
+        }
+        .btn-cek:active {
+            transform: scale(0.97);
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            animation: fadeSlide 0.6s ease;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-lulus {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+        .grad-text {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #2ecc71, #f1c40f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .nama-siswa {
+            font-size: clamp(1rem, 4.5vw, 1.6rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            text-transform: capitalize;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            line-height: 1.3;
+            padding: 0 4px;
+        }
+        .nisn-text {
+            font-size: 0.8rem;
+            color: #8fcf9f;
+            margin-bottom: 12px;
+        }
+        .badge-lulus {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #27ae60;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 30px rgba(39, 174, 96, 0.5);
+            margin-bottom: 14px;
+            white-space: nowrap;
+            flex-wrap: nowrap;
+            justify-content: center;
+        }
+        .badge-tidak-terdaftar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e67e22;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 30px rgba(230, 126, 34, 0.5);
+            margin-bottom: 14px;
+            white-space: nowrap;
+            flex-wrap: nowrap;
+            justify-content: center;
+        }
+        .quotes {
+            color: #a0d6b8;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .quotes-tidak-terdaftar {
+            color: #f5cba7;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            padding: 0 4px;
+        }
+        .btn-back {
+            background: transparent;
+            border: 1px solid rgba(46, 204, 113, 0.5);
+            color: #8fcf9f;
+            padding: 10px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-back:hover {
+            background: rgba(46, 204, 113, 0.15);
+            color: #fff;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.65rem;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 360px) {
+            .main-card {
+                padding: 22px 12px;
+                border-radius: 24px;
+            }
+            .input-field {
+                padding: 12px 14px;
+                font-size: 0.82rem;
+            }
+            .btn-cek {
+                padding: 14px;
+                font-size: 0.85rem;
+            }
+            .badge-lulus, .badge-tidak-terdaftar {
+                padding: 8px 16px;
+            }
+            .logo-wrap img {
+                width: 65px;
+                height: 65px;
+            }
+            .nama-siswa {
+                font-size: clamp(0.95rem, 5vw, 1.3rem);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="main-card" id="mainCard">
+        <div class="logo-wrap">
+            <img src="https://aqiqahberkahjombang.com/logo/images/logo-man-6-jombang.jpg" alt="Logo MAN 6 Jombang">
+        </div>
+        <div class="school-name">MAN 6 JOMBANG</div>
+        <div class="school-tagline">Madrasah Aliyah Negeri</div>
+
+        <div id="formWrap">
+            <div class="input-wrap">
+                <label>NISN</label>
+                <input type="text" class="input-field" id="nisnInput" placeholder="Masukkan NISN" inputmode="numeric" maxlength="10">
+            </div>
+            <div class="input-wrap">
+                <label>Nama Lengkap</label>
+                <input type="text" class="input-field" id="namaInput" placeholder="Masukkan nama kamu">
+            </div>
+            <button class="btn-cek" id="btnCek">
+                <i class="fas fa-search"></i> CEK KELULUSAN
+            </button>
+        </div>
+
+        <div class="result-box" id="resultLulus">
+            <div class="icon-lulus">🎓</div>
+            <div class="grad-text">LULUS</div>
+            <div class="nama-siswa" id="displayNamaLulus"></div>
+            <div class="nisn-text" id="displayNisnLulus"></div>
+            <div class="badge-lulus">
+                <i class="fas fa-check-circle"></i> DINYATAKAN LULUS
+            </div>
+            <div class="quotes">
+                "Selamat atas kelulusanmu. Semoga ilmunya bermanfaat, barakah, dan sukses di masa depan. Aamiin."
+            </div>
+            <button class="btn-back" id="btnBackLulus">
+                <i class="fas fa-arrow-left"></i> Cek Lagi
+            </button>
+        </div>
+
+        <div class="result-box" id="resultTidakTerdaftar">
+            <div class="icon-lulus">⚠️</div>
+            <div class="grad-text" style="background: linear-gradient(135deg, #e67e22, #f1c40f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">TIDAK TERDAFTAR</div>
+            <div class="nama-siswa" id="displayNamaTidakTerdaftar"></div>
+            <div class="nisn-text" id="displayNisnTidakTerdaftar"></div>
+            <div class="badge-tidak-terdaftar">
+                <i class="fas fa-exclamation-triangle"></i> NISN TIDAK DITEMUKAN
+            </div>
+            <div class="quotes-tidak-terdaftar">
+                "Silakan hubungi Wakamad Bidang Akademik<br>untuk informasi lebih lanjut."
+            </div>
+            <button class="btn-back" id="btnBackTidakTerdaftar">
+                <i class="fas fa-arrow-left"></i> Cek Lagi
+            </button>
+        </div>
+
+        <div class="footer-text">© 2024 MAN 6 Jombang</div>
+    </div>
+
+    <canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:10;"></canvas>
+
+    <script>
+        const nisnLulus = new Set([
+            "3067136919","0083333464","0072924396","0064740905","0086018779","0087190100","0089530708",
+            "0087286055","0077071240","3079795190","0085237934","0087870500","0081270896","0074075706",
+            "3084601407","3072291849","0086386668","0081827719","0072962069","0089870984","0088327464",
+            "3084788062","0078822967","0086473606","0078299942","0074314459","0071711962","0072470835",
+            "0073952285","0075636713","0082110744","0071500829","0077873534","0086360987","3077834218",
+            "0077884247","0084618114","0073827284","0074730382","0082911384","0088039531","0072987890",
+            "0085716864","0073285336","3074475412","0075617236","0086961417","0081655436","3081895747",
+            "0071232606","0081413393","0074315604","0083270107","0088740431","3081408688","0071336250",
+            "3076898272","0076724725","0082615033","0079201152","0086710719","0078706731","0078719473",
+            "0088421270","0089524472","0076127444","0071476454","3077845402","0086094116","0084345520",
+            "0079848726","3086564956","0072358185","0081923989","3087017351","0071582597","0077805194",
+            "0088401395","0082809183","0072298420","0079880790","0084938460","0074491122","0076865076",
+            "0074776485","0078366945","0076106473","0082642770","0077776814","0075818635","0082502484",
+            "0089954235","0076822915","0078183281","0011810507","0081377103","0084160628","0077223087",
+            "0077966571","0089122035","0072659054","0082939848","0082463434","3072473647","0082556792",
+            "0073877504","0082695644","3086110558","3071147591","0088741173","0071751545","0076551114",
+            "0077237242","3085226023","0076461268","0072935186","0073879954","0089139029","0081156506",
+            "0085314434","0082985925","0088470185","0086792948","0074311729","0077118944","0088170416",
+            "3086809121","0069500388","0072848232","0078115655","0087854325","0074532231","0078648218",
+            "0076877775","0088434810","3073755517","0082985960","0084149059","0089899235","0088350042",
+            "0087574838","0071203895","0074059810","0077524021","0085866398","0072583882","0086572111",
+            "0074684833","0071173677","0074483980","0087908991","0072805495","3089390049","0076094842",
+            "0072823132","0075477464","3083960563","0073223154","0087259734","0087597500","0071492255",
+            "0074634681","0082625033","3077485714","0073154631","0072636222","0077373996","0073426839",
+            "0085288457","0097034034","0076569512","0075094753","0076863021","0078868263","0082033994",
+            "0081298421","0086297922","0088832853","0074969206","0073815656","0073273998","0072643489",
+            "0075322021","0077033542","0079254185","0077310380","0072393455","0087196078","3079238934",
+            "0077729617","3071045954","0077371990","3072642871","3074644829","0078058877","0079832052",
+            "0098048027","0088324117","0074785273","3079608674","0085173921","0081125205","0082560736",
+            "0082148936","0081920644","0084205079","0061471533","3063220429","0078812977","3078787462",
+            "0086914049","0081116378","3070348178","0084729897","0076180478","0062654923","0066159451"
+        ]);
+
+        const particlesDiv = document.getElementById('particles');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 6 + 's';
+            p.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            particlesDiv.appendChild(p);
+        }
+
+        const formWrap = document.getElementById('formWrap');
+        const resultLulus = document.getElementById('resultLulus');
+        const resultTidakTerdaftar = document.getElementById('resultTidakTerdaftar');
+        const nisnInput = document.getElementById('nisnInput');
+        const namaInput = document.getElementById('namaInput');
+        const btnCek = document.getElementById('btnCek');
+
+        const displayNamaLulus = document.getElementById('displayNamaLulus');
+        const displayNisnLulus = document.getElementById('displayNisnLulus');
+        const btnBackLulus = document.getElementById('btnBackLulus');
+
+        const displayNamaTidakTerdaftar = document.getElementById('displayNamaTidakTerdaftar');
+        const displayNisnTidakTerdaftar = document.getElementById('displayNisnTidakTerdaftar');
+        const btnBackTidakTerdaftar = document.getElementById('btnBackTidakTerdaftar');
+
+        function hideAllResults() {
+            resultLulus.style.display = 'none';
+            resultTidakTerdaftar.style.display = 'none';
+            formWrap.style.display = 'block';
+        }
+
+        function showResult(isLulus, nama, nisn) {
+            formWrap.style.display = 'none';
+            if (isLulus) {
+                displayNamaLulus.textContent = nama;
+                displayNisnLulus.textContent = 'NISN: ' + nisn;
+                resultLulus.style.display = 'block';
+                resultTidakTerdaftar.style.display = 'none';
+                startConfetti();
+            } else {
+                displayNamaTidakTerdaftar.textContent = nama;
+                displayNisnTidakTerdaftar.textContent = 'NISN: ' + nisn;
+                resultTidakTerdaftar.style.display = 'block';
+                resultLulus.style.display = 'none';
+            }
+        }
+
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confettiId;
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.size = Math.random() * 8 + 4;
+                this.speed = Math.random() * 3 + 2;
+                this.wobble = Math.random() * 2 - 1;
+                this.color = Math.random() < 0.6 ? 
+                    `hsl(${Math.random()*30+130}, 80%, 55%)` : 
+                    `hsl(${Math.random()*20+45}, 90%, 55%)`;
+                this.rot = Math.random() * 360;
+                this.rotSpeed = Math.random() * 6 - 3;
+            }
+            update() {
+                this.y += this.speed;
+                this.x += this.wobble;
+                this.rot += this.rotSpeed;
+                if (this.y > canvas.height + 20) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rot * Math.PI/180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/4, this.size, this.size/2);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) particles.push(new Particle());
+
+        function anim() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            confettiId = requestAnimationFrame(anim);
+        }
+
+        function startConfetti() {
+            cancelAnimationFrame(confettiId);
+            anim();
+            setTimeout(() => cancelAnimationFrame(confettiId), 5000);
+        }
+
+        btnCek.addEventListener('click', () => {
+            const nisn = nisnInput.value.trim();
+            const nama = namaInput.value.trim();
+
+            if (!nisn || nisn.length < 10 || isNaN(nisn)) {
+                alert('Masukkan NISN 10 digit yang valid.');
+                return;
+            }
+            if (!nama) {
+                alert('Masukkan nama lengkap.');
+                return;
+            }
+
+            const isLulus = nisnLulus.has(nisn);
+            showResult(isLulus, nama, nisn);
+        });
+
+        btnBackLulus.addEventListener('click', hideAllResults);
+        btnBackTidakTerdaftar.addEventListener('click', hideAllResults);
+
+        [nisnInput, namaInput].forEach(el => {
+            el.addEventListener('keypress', e => {
+                if (e.key === 'Enter') btnCek.click();
+            });
+        });
+    </script>
+</body>
+</html>
