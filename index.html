@@ -67,7 +67,7 @@
 
         .main-card {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             background: rgba(15, 30, 18, 0.7);
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
@@ -111,7 +111,16 @@
             color: #6abf8a;
             letter-spacing: 2px;
             text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .school-motto {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #5a9a6a;
+            font-style: italic;
+            letter-spacing: 0.5px;
             margin-bottom: 24px;
+            font-weight: 500;
         }
 
         .input-wrap {
@@ -290,9 +299,115 @@
             margin-top: 16px;
         }
 
+        .tutup-container {
+            text-align: center;
+            color: #fff;
+            padding: 20px 0;
+        }
+        .tutup-container .icon-tutup {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        .tutup-container h2 {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            margin-bottom: 10px;
+            color: #f1c40f;
+        }
+        .tutup-container .info-text {
+            color: #a0d6b8;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin: 20px 0;
+            flex-wrap: nowrap;
+        }
+        .countdown-item {
+            background: rgba(46, 204, 113, 0.12);
+            border: 1px solid rgba(46, 204, 113, 0.25);
+            border-radius: 14px;
+            padding: 10px 6px;
+            min-width: 55px;
+            flex: 1;
+            max-width: 80px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .countdown-num {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            font-weight: 800;
+            color: #f1c40f;
+            line-height: 1.1;
+        }
+        .countdown-label {
+            font-size: clamp(0.55rem, 2vw, 0.7rem);
+            color: #8fcf9f;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .countdown-separator {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: #2ecc71;
+            font-weight: 700;
+            margin: 0 -2px;
+            align-self: center;
+            padding-bottom: 16px;
+        }
+
+        .tutup-container .btn-refresh {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.3s;
+        }
+        .tutup-container .btn-refresh:hover {
+            background: rgba(46, 204, 113, 0.3);
+            color: #fff;
+        }
+
+        @media (min-width: 768px) {
+            .main-card {
+                max-width: 480px;
+                padding: 36px 32px;
+                border-radius: 36px;
+            }
+            .countdown-item {
+                min-width: 75px;
+                max-width: 90px;
+                padding: 14px 10px;
+                border-radius: 18px;
+            }
+            .countdown-num {
+                font-size: 2rem;
+            }
+            .countdown-label {
+                font-size: 0.75rem;
+            }
+            .countdown-separator {
+                font-size: 1.8rem;
+                margin: 0 2px;
+            }
+            .tutup-container .info-text {
+                font-size: 1rem;
+            }
+        }
+
         @media (max-width: 360px) {
             .main-card {
-                padding: 22px 12px;
+                padding: 20px 10px;
                 border-radius: 24px;
             }
             .input-field {
@@ -313,6 +428,34 @@
             .nama-siswa {
                 font-size: clamp(0.95rem, 5vw, 1.3rem);
             }
+            .countdown {
+                gap: 4px;
+            }
+            .countdown-item {
+                min-width: 48px;
+                padding: 8px 4px;
+                border-radius: 10px;
+            }
+            .countdown-num {
+                font-size: 1.1rem;
+            }
+            .countdown-label {
+                font-size: 0.5rem;
+                letter-spacing: 0.5px;
+            }
+            .countdown-separator {
+                font-size: 1rem;
+                padding-bottom: 12px;
+            }
+            .tutup-container .icon-tutup {
+                font-size: 3rem;
+            }
+            .tutup-container h2 {
+                font-size: 1.1rem;
+            }
+            .tutup-container .info-text {
+                font-size: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -327,6 +470,7 @@
         </div>
         <div class="school-name">MAN 6 JOMBANG</div>
         <div class="school-tagline">Madrasah Aliyah Negeri</div>
+        <div class="school-motto">"Islami, Berdaya Saing, dan Harmoni Lingkungan"</div>
 
         <div id="formWrap">
             <div class="input-wrap">
@@ -351,7 +495,7 @@
                 <i class="fas fa-check-circle"></i> DINYATAKAN LULUS
             </div>
             <div class="quotes">
-                "Selamat atas kelulusanmu. Semoga ilmunya bermanfaat, barakah, dan sukses di masa depan. Aamiin."
+                "Selamat atas kelulusanmu. Semoga ilmunya bermanfaat, barakah, sukses di dunia dan akhirat. Aamiin."
             </div>
             <button class="btn-back" id="btnBackLulus">
                 <i class="fas fa-arrow-left"></i> Cek Lagi
@@ -380,6 +524,117 @@
     <canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:10;"></canvas>
 
     <script>
+        (function() {
+            const TARGET_TAHUN = 2026;
+            const TARGET_BULAN = 5;    
+            const TARGET_TANGGAL = 4;
+            const TARGET_JAM = 20;    
+            const TARGET_MENIT = 0;
+
+            const sekarang = new Date();
+            const targetBuka = new Date(TARGET_TAHUN, TARGET_BULAN - 1, TARGET_TANGGAL, TARGET_JAM, TARGET_MENIT, 0);
+
+            console.log('Sekarang:', sekarang.toString());
+            console.log('Target buka:', targetBuka.toString());
+            console.log('Apakah sudah waktunya?', sekarang >= targetBuka);
+
+            if (sekarang < targetBuka) {
+                const sisaMs = targetBuka - sekarang;
+
+                function hitungSisa(ms) {
+                    const hari = Math.floor(ms / (1000 * 60 * 60 * 24));
+                    const jam = Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const menit = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+                    const detik = Math.floor((ms % (1000 * 60)) / 1000);
+                    return { hari, jam, menit, detik };
+                }
+
+                const sisa = hitungSisa(sisaMs);
+                const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+                const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const hariBuka = namaHari[targetBuka.getDay()];
+                const tglBuka = targetBuka.getDate();
+                const bulanBuka = namaBulan[targetBuka.getMonth()];
+                const tahunBuka = targetBuka.getFullYear();
+                const jamBuka = String(targetBuka.getHours()).padStart(2, '0');
+                const menitBuka = String(targetBuka.getMinutes()).padStart(2, '0');
+
+                const formatTgl = `${hariBuka}, ${tglBuka} ${bulanBuka} ${tahunBuka}`;
+                const formatJam = `${jamBuka}:${menitBuka} WIB`;
+
+                document.getElementById('mainCard').innerHTML = `
+                    <div class="logo-wrap">
+                        <img src="https://aqiqahberkahjombang.com/logo/images/logo-man-6-jombang.jpg" alt="Logo MAN 6 Jombang">
+                    </div>
+                    <div class="school-name">MAN 6 JOMBANG</div>
+                    <div class="school-tagline">Madrasah Aliyah Negeri</div>
+                    <div class="school-motto">"Islami, Berdaya Saing, dan Harmoni Lingkungan"</div>
+                    <div class="tutup-container">
+                        <div class="icon-tutup">🔒</div>
+                        <h2>Pengumuman Belum Dibuka</h2>
+                        <p class="info-text">
+                            Hasil kelulusan akan diumumkan pada:<br>
+                            <strong style="font-size: 1.1rem; color: #f1c40f;">
+                                ${formatTgl}
+                            </strong><br>
+                            <strong style="font-size: 1.1rem; color: #f1c40f;">
+                                Pukul ${formatJam}
+                            </strong>
+                        </p>
+                        <p style="color: #8fcf9f; font-size: 0.85rem; margin: 10px 0;">Waktu tersisa:</p>
+                        <div class="countdown" id="countdownDisplay">
+                            <div class="countdown-item">
+                                <div class="countdown-num" id="cdHari">${String(sisa.hari).padStart(2, '0')}</div>
+                                <div class="countdown-label">Hari</div>
+                            </div>
+                            <span class="countdown-separator">:</span>
+                            <div class="countdown-item">
+                                <div class="countdown-num" id="cdJam">${String(sisa.jam).padStart(2, '0')}</div>
+                                <div class="countdown-label">Jam</div>
+                            </div>
+                            <span class="countdown-separator">:</span>
+                            <div class="countdown-item">
+                                <div class="countdown-num" id="cdMenit">${String(sisa.menit).padStart(2, '0')}</div>
+                                <div class="countdown-label">Menit</div>
+                            </div>
+                            <span class="countdown-separator">:</span>
+                            <div class="countdown-item">
+                                <div class="countdown-num" id="cdDetik">${String(sisa.detik).padStart(2, '0')}</div>
+                                <div class="countdown-label">Detik</div>
+                            </div>
+                        </div>
+                        <p style="color: #6abf8a; font-size: 0.8rem; margin-bottom: 20px;">
+                            Mohon bersabar dan kembali lagi saat waktunya tiba.
+                        </p>
+                        <button class="btn-refresh" onclick="location.reload()">
+                            <i class="fas fa-sync-alt"></i> Refresh Halaman
+                        </button>
+                    </div>
+                    <div class="footer-text" style="margin-top: 20px;">© 2024 MAN 6 Jombang</div>
+                `;
+
+                const countdownInterval = setInterval(() => {
+                    const now = new Date();
+                    const sisaBaru = targetBuka - now;
+
+                    if (sisaBaru <= 0) {
+                        clearInterval(countdownInterval);
+                        location.reload(); 
+                        return;
+                    }
+
+                    const h = hitungSisa(sisaBaru);
+                    document.getElementById('cdHari').textContent = String(h.hari).padStart(2, '0');
+                    document.getElementById('cdJam').textContent = String(h.jam).padStart(2, '0');
+                    document.getElementById('cdMenit').textContent = String(h.menit).padStart(2, '0');
+                    document.getElementById('cdDetik').textContent = String(h.detik).padStart(2, '0');
+                }, 1000);
+
+                return; 
+            }
+
+        })();
+
         const nisnLulus = new Set([
             "3067136919","0083333464","0072924396","0064740905","0086018779","0087190100","0089530708",
             "0087286055","0077071240","3079795190","0085237934","0087870500","0081270896","0074075706",
